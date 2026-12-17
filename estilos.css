@@ -1,0 +1,668 @@
+/* Javier de Ramos Abogados · hoja común de las cinco webs · v3 (diciembre 2026)
+   Estándar de despacho penal boutique, ejecutado con sobriedad: blanco y gris piedra, azul del sello,
+   rojo solo para urgencias, listas tipográficas en lugar de tarjetas. Cada web ajusta su acento y su cabecera. */
+/* Fuentes alojadas en el propio servidor (sin llamadas a Google) */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/spectral-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/spectral-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/spectral-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/spectral-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{
+  --paper:#ffffff; --band-soft:#f4f5f7; --surface:#ffffff; --ink:#16181f; --muted:#4f5462; --line:#e2e4ea; --line-strong:#c9ccd6;
+  --brand:#353960; --brand-ink:#262a4b; --brand-deep:#1b1e38; --on-dark:#ffffff; --on-dark-muted:#c3c6db;
+  --accent:#353960; --alert:#a61f1b; --wa:#1d7348;
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:4px; --dock-h:64px; --measure:68ch;
+  /* compatibilidad con nombres anteriores */
+  --band:var(--brand-ink); --on-band:var(--on-dark); --on-band-muted:var(--on-dark-muted); --gold:var(--muted); --gold-rule:var(--line-strong); --gold-soft:var(--band-soft); --sunk:var(--band-soft);
+  accent-color:var(--brand); color-scheme:light;
+}
+body[data-site="divorciosillescas.com"]{--band-soft:#f2f5f3; --accent:#2c5a4c; --line:#dfe5e1}
+body[data-site="divorciostoledo.com"]{--band-soft:#f4f3f1; --accent:#6a2433; --line:#e5e1dc; --display:"Source Serif 4",Georgia,serif}
+body[data-site="divorciosillescas.com"]{--display:"Source Serif 4",Georgia,serif}
+body[data-site="abogadoillescas.es"]{--display:"Figtree",system-ui,sans-serif}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;scrollbar-color:var(--line-strong) var(--band-soft)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--body);caret-color:var(--brand);
+  padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--brand) 18%,#fff);color:var(--ink)}
+img{max-width:100%;height:auto}
+a{color:var(--brand);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--brand-deep);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);color:var(--brand-ink);line-height:1.15;text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,4.8vw,3.4rem);font-weight:500;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3vw,2.15rem);font-weight:500}
+h3{font-size:1.2rem}
+body[data-site="abogadoillescas.es"] h1,body[data-site="abogadoillescas.es"] h2{font-weight:700;letter-spacing:-.025em}
+body[data-site="abogadoillescas.es"] h3{font-weight:700}
+p{margin:0;text-wrap:pretty}
+.inner{max-width:1160px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.prose{max-width:var(--measure);display:grid;gap:16px}
+.eyebrow{display:none}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.cite{font-size:.8rem;color:var(--muted)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--brand-ink);color:#fff;padding:10px 16px;border-radius:var(--radius)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* Banda superior */
+.topbar{background:var(--brand-deep);color:var(--on-dark-muted);font-size:.82rem}
+.topbar .inner{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:8px}
+.topbar strong{color:#fff;font-weight:600}
+.topbar .urg{color:#fff;font-weight:700}
+@media (max-width:860px){.topbar{display:none}}
+
+/* Cabecera */
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.site-header .inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0;margin-right:auto}
+.brand img{width:52px;height:52px;border-radius:50%;background:#fff;flex:none}
+.brand-name{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--brand-ink);line-height:1.15;display:block}
+.brand-sub{font-size:.78rem;color:var(--muted);letter-spacing:.01em}
+.nav{display:flex;gap:4px 28px;font-size:.96rem;font-weight:500}
+.nav a{text-decoration:none;color:var(--ink);white-space:nowrap;padding:10px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav a[aria-current="page"]{color:var(--brand-ink);font-weight:600}
+.hdr-tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius);background:var(--alert);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hdr-tel:hover{background:#8a1916;color:#fff}
+.hdr-tel svg{width:17px;height:17px;fill:currentColor}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:#fff;color:var(--brand-ink);font:600 .92rem var(--body);cursor:pointer}
+.menu-btn span[aria-hidden]{display:grid;gap:4px}
+.menu-btn span[aria-hidden] i{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s}
+@media (max-width:1020px){.hdr-tel{display:none}}
+@media (max-width:860px){
+  .site-header .inner{padding-block:10px}
+  .brand img{width:42px;height:42px}
+  .brand-name{font-size:1.05rem}
+  .menu-btn{display:inline-flex}
+  .nav{display:none;flex-basis:100%;flex-direction:column;gap:0;padding:4px 0 10px;border-top:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:13px 2px;border-bottom:1px solid var(--line);font-size:1.02rem;min-height:48px}
+  .nav a::after{display:none}
+  .site-header .inner:has(.nav.open) .menu-btn i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .site-header .inner:has(.nav.open) .menu-btn i:nth-child(2){opacity:0}
+  .site-header .inner:has(.nav.open) .menu-btn i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+}
+
+/* Migas de pan */
+.migas{font-size:.86rem;color:var(--muted)}
+.migas ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.migas li+li::before{content:"/";margin-right:6px;color:var(--line-strong)}
+.migas a{color:var(--muted)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:var(--radius);font:600 .98rem var(--body);
+  text-decoration:none;border:1px solid var(--brand-ink);min-height:50px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s;font-variant-numeric:tabular-nums}
+.btn svg{width:19px;height:19px;flex:none;fill:currentColor}
+.btn-primary{background:var(--brand-ink);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);color:#fff}
+.btn-ghost{color:var(--brand-ink);border-color:var(--line-strong);background:#fff}
+.btn-ghost:hover{border-color:var(--brand-ink);color:var(--brand-ink)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa:hover{background:#175d3a;color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:600px){.btn-row>.btn{flex:1 1 100%}}
+
+/* Secciones: alternancia de fondos, sin filetes decorativos */
+section{padding-block:clamp(56px,8vw,104px)}
+main>section:nth-of-type(even){background:var(--band-soft)}
+.section-head{display:grid;gap:14px;margin-bottom:40px;max-width:62ch}
+.section-head p{color:var(--muted)}
+
+/* Fotografía de ciudad (Toledo y Madrid) */
+.hero-photo{margin:0;height:clamp(200px,28vw,380px);overflow:hidden;background:var(--brand-deep)}
+.hero-photo img,.hero-photo picture{width:100%;height:100%;display:block;max-width:100%}
+.hero-photo img{object-fit:cover}
+
+/* Portada */
+.hero{padding-block:clamp(48px,7vw,96px) clamp(40px,6vw,72px)}
+.hero .inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero-copy{display:grid;gap:24px;min-width:0}
+.hero-copy .lede{font-size:1.18rem;line-height:1.6;max-width:54ch;color:var(--muted)}
+.urgent{background:var(--brand-ink);color:#fff;padding:34px 32px;border-radius:var(--radius);display:grid;gap:12px;box-shadow:0 18px 40px -22px rgba(27,30,56,.55)}
+.urgent h2{color:#fff;font-size:1.4rem;font-family:var(--body);font-weight:700;letter-spacing:0}
+.urgent p{color:var(--on-dark-muted)}
+.urgent .phone{font-family:var(--body);font-size:2.3rem;font-weight:700;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.01em}
+.urgent .phone:hover{text-decoration:underline;text-decoration-thickness:2px}
+.urgent ul{margin:0;padding-left:1.1em;color:var(--on-dark-muted);display:grid;gap:4px}
+.urgent a:not(.phone){color:#fff}
+/* Credenciales: una línea de texto, no cifras gigantes */
+.facts{display:flex;flex-wrap:wrap;gap:10px 0;margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.facts div{display:flex;gap:6px;align-items:baseline;font-size:.92rem;color:var(--muted);padding-right:24px;margin-right:24px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0;margin-right:0;padding-right:0}
+.facts dt{font-weight:700;color:var(--ink)}
+.facts dd{margin:0}
+@media (max-width:600px){.facts{display:grid;gap:8px}.facts div{border:0;padding:0;margin:0}}
+
+/* DRG: cabecera de portada oscura */
+body[data-site="drgabogados.com"] .hero{background:var(--brand-deep);color:#fff}
+body[data-site="drgabogados.com"] .hero h1{color:#fff}
+body[data-site="drgabogados.com"] .hero .lede{color:var(--on-dark-muted)}
+body[data-site="drgabogados.com"] .hero .btn-primary{background:#fff;color:var(--brand-deep);border-color:#fff}
+body[data-site="drgabogados.com"] .hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+body[data-site="drgabogados.com"] .hero .urgent{background:#fff;color:var(--ink);box-shadow:none}
+body[data-site="drgabogados.com"] .hero .urgent h2,body[data-site="drgabogados.com"] .hero .urgent .phone{color:var(--brand-deep)}
+body[data-site="drgabogados.com"] .hero .urgent p,body[data-site="drgabogados.com"] .hero .urgent ul{color:var(--muted)}
+body[data-site="drgabogados.com"] .hero .urgent a:not(.phone){color:var(--brand)}
+body[data-site="drgabogados.com"] .hero .facts{border-top-color:rgba(255,255,255,.18)}
+body[data-site="drgabogados.com"] .hero .facts div{color:var(--on-dark-muted);border-color:rgba(255,255,255,.18)}
+body[data-site="drgabogados.com"] .hero .facts dt{color:#fff}
+body[data-site="drgabogados.com"] .hero a:not(.btn){color:#fff}
+/* abogadoillescas.es: el teléfono manda */
+body[data-site="abogadoillescas.es"] .urgent{background:#fff;color:var(--ink);border:2px solid var(--alert);box-shadow:none}
+body[data-site="abogadoillescas.es"] .urgent h2{color:var(--alert)}
+body[data-site="abogadoillescas.es"] .urgent .phone{color:var(--ink);font-size:2.6rem}
+body[data-site="abogadoillescas.es"] .urgent p{color:var(--muted)}
+body[data-site="abogadoillescas.es"] .urgent a:not(.phone){color:var(--brand)}
+/* Webs de familia: urgencias en el color de cada web */
+body[data-site="divorciosillescas.com"] .urgent,body[data-site="divorciostoledo.com"] .urgent{background:var(--accent)}
+body[data-site="divorciosillescas.com"] .btn-primary,body[data-site="divorciostoledo.com"] .btn-primary{background:var(--accent);border-color:var(--accent)}
+body[data-site="divorciosillescas.com"] .btn-primary:hover,body[data-site="divorciostoledo.com"] .btn-primary:hover{filter:brightness(.88)}
+body[data-site="divorciosillescas.com"] h1,body[data-site="divorciosillescas.com"] h2,body[data-site="divorciosillescas.com"] h3,
+body[data-site="divorciostoledo.com"] h1,body[data-site="divorciostoledo.com"] h2,body[data-site="divorciostoledo.com"] h3{color:var(--accent)}
+
+/* Listas de servicios (sustituyen a las tarjetas) */
+.areas{display:block;border-top:1px solid var(--line-strong)}
+.area{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) auto;gap:8px 40px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);position:relative}
+.area h3{font-size:1.18rem}
+.area>p,.area>ul{grid-column:2;margin:0}
+.area ul{padding-left:1.1em;display:grid;gap:3px;color:var(--muted)}
+.area a.more{grid-column:3;grid-row:1;white-space:nowrap;font-weight:600;text-decoration:none;font-size:.94rem}
+.area a.more::after{content:"";position:absolute;inset:0}
+.area:has(a.more):hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.area:has(a.more):hover{background:color-mix(in srgb,var(--brand) 3%,transparent)}
+.more{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.more:hover{text-decoration:underline}
+@media (max-width:760px){.area{grid-template-columns:1fr;gap:6px;padding:20px 0}.area>p,.area>ul{grid-column:1}.area a.more{grid-column:1;grid-row:auto}}
+.also{margin-top:24px;padding:18px 22px;background:var(--band-soft);border-radius:var(--radius)}
+
+/* Pasos del procedimiento */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:paso}
+.steps li{counter-increment:paso;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(paso) ".";font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--accent);line-height:1}
+.steps strong{color:var(--brand-ink)}
+
+/* Preguntas frecuentes */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.faq div{padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.faq dt{font-family:var(--display);font-size:1.18rem;font-weight:600;color:var(--brand-ink)}
+.faq dd{margin:0;max-width:72ch;display:grid;gap:6px}
+
+/* Municipios: texto corrido, no píldoras */
+.chips{display:flex;flex-wrap:wrap;gap:2px 0;list-style:none;margin:0;padding:0;font-size:.95rem;color:var(--muted)}
+.chips li+li::before{content:"·";margin:0 8px;color:var(--line-strong)}
+.chips li.main{color:var(--ink);font-weight:700}
+
+/* Artículos: índice, no tarjetas */
+.posts{display:block;list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:10rem minmax(0,1fr) auto;gap:6px 28px;align-items:baseline;text-decoration:none;color:var(--ink);padding:20px 0}
+.posts a h3{font-size:1.12rem;grid-column:2}
+.posts a .pill-tipo{grid-column:1;grid-row:1}
+.posts a>.small{grid-column:3;grid-row:1;white-space:nowrap}
+.posts a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (max-width:760px){.posts a{grid-template-columns:1fr;gap:4px}.posts a h3,.posts a .pill-tipo,.posts a>.small{grid-column:1;grid-row:auto}}
+.pill-tipo{display:inline;padding:0;background:none;color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.02em}
+
+/* Páginas interiores */
+.page-hero{background:var(--band-soft);border-bottom:1px solid var(--line)}
+.page-hero .inner{display:grid;gap:18px;padding-block:clamp(36px,6vw,80px)}
+.page-hero .lede{font-size:1.16rem;line-height:1.6;max-width:62ch;color:var(--muted)}
+body[data-site="drgabogados.com"] .page-hero,body[data-site="drgabogadosmadrid.com"] .page-hero{background:var(--brand-deep);border-bottom:0}
+body[data-site="drgabogados.com"] .page-hero h1,body[data-site="drgabogadosmadrid.com"] .page-hero h1{color:#fff}
+body[data-site="drgabogados.com"] .page-hero .lede,body[data-site="drgabogadosmadrid.com"] .page-hero .lede,
+body[data-site="drgabogados.com"] .page-hero .migas,body[data-site="drgabogadosmadrid.com"] .page-hero .migas,
+body[data-site="drgabogados.com"] .page-hero .migas a,body[data-site="drgabogadosmadrid.com"] .page-hero .migas a{color:var(--on-dark-muted)}
+body[data-site="drgabogados.com"] .page-hero .btn-primary,body[data-site="drgabogadosmadrid.com"] .page-hero .btn-primary{background:#fff;color:var(--brand-deep);border-color:#fff}
+body[data-site="drgabogados.com"] .page-hero .btn-ghost,body[data-site="drgabogadosmadrid.com"] .page-hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+body[data-site="drgabogados.com"] .page-hero a:not(.btn),body[data-site="drgabogadosmadrid.com"] .page-hero a:not(.btn){color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
+.two>*{min-width:0}
+.block{display:grid;gap:12px;align-content:start}
+.block ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+.note-box{background:var(--band-soft);border-radius:var(--radius);padding:28px 30px;display:grid;gap:10px;align-content:start}
+main>section:nth-of-type(even) .note-box{background:#fff}
+.note-box ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
+.dodont>div{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--brand-ink)}
+.dodont ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.cta-band{background:var(--brand-deep);color:#fff}
+.cta-band .inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:52px}
+.cta-band h2{color:#fff;font-size:clamp(1.45rem,3vw,1.9rem)}
+.cta-band p{color:var(--on-dark-muted)}
+.cta-band .btn-primary{background:#fff;color:var(--brand-deep);border-color:#fff}
+.cta-band .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+.cta-band .btn-ghost:hover{border-color:#fff}
+
+/* Contacto */
+.contact-list{display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.contact-list div{display:grid;grid-template-columns:10rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contact-list dt{font-size:.86rem;color:var(--muted);font-weight:600;padding-top:2px}
+.contact-list dd{margin:0;font-variant-numeric:tabular-nums}
+
+/* Formulario (envío por WhatsApp) */
+.form-card{background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius);padding:clamp(24px,4vw,36px);display:grid;gap:16px;align-content:start;box-shadow:0 20px 44px -30px rgba(22,24,31,.35)}
+.form-card h2,.form-card h3{font-size:1.5rem}
+.cform{display:grid;gap:16px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:600;font-size:.92rem;color:var(--ink)}
+.field .opt{font-weight:400;color:var(--muted);font-size:.85rem}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;min-height:50px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#6b7080}
+.field textarea{min-height:108px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent);outline:none}
+.field .hint{font-size:.8rem;color:var(--muted)}
+.field .err,.check .err{font-size:.84rem;color:var(--alert);font-weight:600}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--alert)}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:.92rem}
+.check input{width:22px;height:22px;margin:2px 0 0}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.rgpd{font-size:.76rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.rgpd table{border-collapse:collapse;width:100%}
+.rgpd th{text-align:left;font-weight:700;padding:3px 10px 3px 0;vertical-align:top;white-space:nowrap;color:var(--ink)}
+.rgpd td{padding:3px 0;vertical-align:top}
+@media (max-width:480px){.rgpd th{white-space:normal}}
+.form-status{border-radius:var(--radius);padding:14px 16px;font-size:.94rem;display:grid;gap:8px;background:color-mix(in srgb,var(--wa) 9%,#fff);border:1px solid color-mix(in srgb,var(--wa) 40%,transparent)}
+
+/* Infografías */
+.infografia{margin:0;display:grid;gap:28px}
+.infografia figcaption{display:grid;gap:6px}
+.infografia figcaption h2{font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0}
+.timeline li{position:relative;padding:40px 24px 0 0;display:grid;gap:6px;align-content:start}
+.timeline li::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line-strong)}
+.timeline li:last-child::before{right:auto;width:14px}
+.timeline .dot{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--brand-ink);z-index:1}
+.timeline li.key .dot{background:var(--brand-ink)}
+.timeline .when{font-family:var(--display);font-size:1.4rem;font-weight:600;color:var(--brand-ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.timeline .what{font-weight:700}
+.timeline .law{font-size:.8rem;color:var(--muted)}
+.decision{display:grid;gap:12px}
+.decision .q{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.decision .q b{font-family:var(--display);font-size:1.12rem;color:var(--brand-ink)}
+.decision .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand-ink);color:#fff;font-weight:700;font-size:.88rem}
+.decision .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:12px}
+.decision .path{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:2px solid var(--accent)}
+.decision .path .tag{font-size:.82rem;font-weight:700;color:var(--muted)}
+.decision .path strong{font-family:var(--display);font-size:1.15rem;color:var(--brand-ink)}
+@media (max-width:860px){
+  .timeline{grid-template-columns:1fr}
+  .timeline li{padding:0 0 24px 36px}
+  .timeline li::before{left:8px;right:auto;top:20px;bottom:0;width:2px;height:auto}
+  .timeline li:last-child::before{display:none}
+  .timeline .dot{top:3px}
+  .decision .paths{grid-template-columns:1fr}
+}
+
+/* Zona de actuación */
+.zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+.zona{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--line-strong)}
+.zona.home{border-top-color:var(--brand-ink)}
+.zona h3{font-size:1.14rem}
+.zona .sede{font-size:.86rem;color:var(--muted)}
+.cobertura .mapa{margin:0 0 40px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:36px;align-items:center}
+.cobertura .mapa svg{width:100%;height:auto;display:block}
+.cobertura .mapa p{max-width:54ch;font-size:1.06rem}
+@media (max-width:860px){.zonas{grid-template-columns:1fr}.cobertura .mapa{grid-template-columns:1fr}.cobertura .mapa svg{max-width:280px}}
+
+/* Retrato del abogado (discreto) */
+.retrato{margin:0 0 10px;display:grid;gap:8px;max-width:260px}
+.retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);background:var(--band-soft);filter:saturate(.9)}
+.retrato figcaption{font-size:.8rem;color:var(--muted)}
+#abogado .two{align-items:center}
+.foto-cita{display:none}
+
+/* Pie */
+.site-footer{background:var(--brand-deep);color:var(--on-dark-muted);font-size:.9rem}
+.site-footer .inner{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-block:56px 32px}
+.site-footer h3{color:#fff;font-size:1.02rem;margin-bottom:10px;font-family:var(--body);font-weight:700;letter-spacing:0}
+.site-footer a{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.site-footer p+p{margin-top:10px}
+.site-footer .zona-pie,.site-footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:.84rem;line-height:1.6}
+.site-footer .legal{font-size:.8rem}
+
+/* Barra fija de contacto */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--brand-deep);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px 14px;
+  padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -8px 24px rgba(0,0,0,.16)}
+.dock-msg{font-size:.92rem;color:var(--on-dark-muted)}
+.dock-msg strong{color:#fff}
+.dock a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--radius);font-weight:700;font-size:.93rem;
+  text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dock a svg{width:18px;height:18px;fill:currentColor;flex:none}
+.dock a:hover{border-color:#fff;color:#fff}
+.dock .d-wa{background:var(--wa);border-color:var(--wa)}
+.dock .d-urg{background:var(--alert);border-color:var(--alert)}
+@media (max-width:860px){
+  .dock{gap:8px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .dock-msg{display:none}
+  .dock a{flex:1 1 0;flex-direction:column;gap:2px;min-height:52px;padding:6px 4px;font-size:.8rem}
+  .dock a .full{display:none}
+}
+@media (min-width:861px){.dock a .short{display:none}}
+.urgente-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--alert);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:10px 16px}
+.urgente-bar a{color:#fff}
+
+/* Ficha de Google y redes */
+.google-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 18px;border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);max-width:100%}
+.google-badge .nota{font-size:1.5rem;font-weight:700;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.google-badge .estrellas{color:#b07d1a;letter-spacing:2px;font-size:1.05rem}
+.google-badge .txt{font-size:.88rem;color:var(--muted)}
+.google-badge strong{color:var(--brand);font-size:.92rem}
+.google-badge:hover strong{text-decoration:underline}
+.opiniones .inner{display:grid;gap:14px;justify-items:start}
+.social{display:flex;flex-wrap:wrap;gap:10px}
+.social-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;min-height:44px;border-radius:var(--radius);border:1px solid var(--line-strong);text-decoration:none;font-weight:600;font-size:.9rem;color:var(--brand-ink)}
+.social-btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.social-btn:hover{border-color:var(--brand-ink)}
+.site-footer .social-btn{color:#fff;border-color:rgba(255,255,255,.35)}
+.site-footer .social-btn:hover{border-color:#fff}
+
+/* Bloques de las webs especializadas */
+.vg-band{background:var(--brand-deep)!important;color:var(--on-dark-muted)}
+.vg-band h2,.vg-band h3{color:#fff!important}
+.vg-band p{color:var(--on-dark-muted)}
+.vg-band a{color:#fff}
+.vg-band .two>div{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:1px solid rgba(255,255,255,.25)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px)}
+.webs{display:grid;gap:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.webs a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.webs strong{color:var(--brand-ink);font-weight:600}
+.webs a:hover strong{text-decoration:underline}
+.hours{font-variant-numeric:tabular-nums}
+.pubs{display:grid;gap:40px}
+.pub{display:grid;gap:14px;min-width:0;padding-top:20px;border-top:1px solid var(--line-strong)}
+.pub-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem;color:var(--muted)}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.carousel img{flex:0 0 min(78%,360px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--radius);background:var(--band-soft)}
+.carousel-nav{display:flex;align-items:center;gap:12px}
+.carousel-nav button{font:600 .9rem var(--body);min-width:44px;min-height:44px;border-radius:var(--radius);border:1px solid var(--line-strong);background:#fff;color:var(--brand-ink);cursor:pointer}
+.carousel-nav span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pdf-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.pdf-row img{width:160px;max-width:40%;aspect-ratio:1/1.414;object-fit:cover;border:1px solid var(--line);border-radius:var(--radius)}
+.pdf-row>div{display:grid;gap:10px;flex:1;min-width:0}
+.destacado{display:grid;gap:10px;padding:clamp(26px,4vw,44px);background:var(--brand-deep);color:#fff;border-radius:var(--radius);text-decoration:none}
+.destacado h2{color:#fff}
+.destacado p,.destacado .muted,.destacado .pill-tipo{color:var(--on-dark-muted)}
+.destacado:hover h2{text-decoration:underline;text-decoration-thickness:1px}
+.blog-tools{display:grid;gap:14px;margin-bottom:28px}
+.blog-tools input{font:inherit;font-size:16px;padding:12px 14px;min-height:50px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);max-width:520px;width:100%}
+.chips-filtro{display:flex;flex-wrap:wrap;gap:8px}
+.chip-filtro{font:600 .88rem var(--body);padding:8px 16px;border-radius:var(--radius);border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.chip-filtro[aria-pressed="true"]{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff}
+.prose h2{margin-top:20px;font-size:1.55rem}
+.prose ul,.prose ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+@media (max-width:860px){
+  .hero .inner,.two,.dodont{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .site-footer .inner{grid-template-columns:1fr}
+  .cform .row{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .inner.two[style]{grid-template-columns:1fr!important}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .steps{grid-template-columns:1fr}
+  .contact-list div{grid-template-columns:1fr;gap:2px}
+  .urgent{padding:28px 24px}
+  .urgent .phone{font-size:2rem}
+  .note-box{padding:24px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.dock,.site-header,.topbar,.cta-band,.menu-btn{display:none!important}body{padding:0}}
+
+/* Ajustes tras la revisión visual */
+.nav{gap:4px 22px;font-size:.94rem}
+@media (max-width:1240px){.hdr-tel{display:none}}
+body[data-site="divorciostoledo.com"] .hdr-tel{display:none}
+.hero-photo{height:clamp(160px,17vw,250px)}
+.hero .urgent a:not(.phone){color:inherit;text-decoration:underline}
+body[data-site="drgabogados.com"] .hero .urgent a:not(.phone),body[data-site="abogadoillescas.es"] .hero .urgent a:not(.phone){color:var(--brand)}
+body[data-site="drgabogadosmadrid.com"] .hdr-tel{display:none}
+@media (max-width:600px){.brand-sub{display:none}.brand{gap:10px}.site-header .inner{flex-wrap:wrap}.brand-name{font-size:1rem}}
+.skip:hover{color:#fff}
+.cta-band h2,.site-footer h3,.vg-band h2,.vg-band h3,.urgent h2,.destacado h2,body[data-site="drgabogados.com"] .hero h1{color:#fff!important}
+body[data-site="abogadoillescas.es"] .urgent h2{color:var(--alert)!important}
+body[data-site="drgabogados.com"] .hero .urgent h2{color:var(--brand-deep)!important}
+body[data-site="drgabogados.com"] .page-hero .muted,body[data-site="drgabogadosmadrid.com"] .page-hero .muted,
+body[data-site="drgabogados.com"] .page-hero .small,body[data-site="drgabogadosmadrid.com"] .page-hero .small,
+body[data-site="drgabogados.com"] .page-hero .cite,body[data-site="drgabogadosmadrid.com"] .page-hero .cite,
+body[data-site="drgabogados.com"] .page-hero .pill-tipo,body[data-site="drgabogadosmadrid.com"] .page-hero .pill-tipo{color:var(--on-dark-muted)}
+.h-small{font-size:1.15rem;font-family:var(--body);font-weight:700;letter-spacing:0}
+.urgent a:hover,.cta-band a:not(.btn):hover,.site-footer a:hover,.vg-band a:hover,.destacado:hover{color:#fff}
+body[data-site="drgabogados.com"] .hero .urgent a:hover,body[data-site="abogadoillescas.es"] .urgent a:hover{color:var(--brand-deep)}
+.cta-band .btn-primary,body[data-site] .cta-band .btn-primary{background:#fff;color:var(--brand-deep);border-color:#fff;filter:none}
+.cta-band .btn-primary:hover,body[data-site] .cta-band .btn-primary:hover{background:#e9eaf0;color:var(--brand-deep)}
+@media (max-width:860px){.site-header .inner{column-gap:12px}}
+.posts a>.small{white-space:normal}
+.posts a>.small:last-child{grid-column:3;grid-row:1;white-space:nowrap}
+.posts a>.small:not(:last-child){grid-column:2}
+@media (max-width:760px){.posts a>.small:last-child,.posts a>.small:not(:last-child){grid-column:1;grid-row:auto;white-space:normal}}
+/* Webs de familia: cabecera de dos niveles (menú largo) */
+@media (min-width:861px){
+  body[data-site="divorciosillescas.com"] .site-header .inner,body[data-site="divorciostoledo.com"] .site-header .inner{row-gap:0;padding-bottom:0}
+  body[data-site="divorciosillescas.com"] .nav,body[data-site="divorciostoledo.com"] .nav{order:3;flex-basis:100%;border-top:1px solid var(--line);padding-top:2px;margin-top:12px}
+  body[data-site="divorciosillescas.com"] .hdr-tel,body[data-site="divorciostoledo.com"] .hdr-tel{display:inline-flex;order:2;background:var(--accent)}
+}
+
+/* ===== Correcciones de la revisión final ===== */
+body{padding-bottom:0}
+.site-footer{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px))}
+body[data-site="divorciostoledo.com"]{--band-soft:#f2f3f5;--line:#e1e3e8}
+/* Acciones del hero: primario + WhatsApp + teléfono alternativo en texto */
+.alt-tel{align-self:center;font-size:.92rem;color:var(--muted);white-space:nowrap}
+.alt-tel a{font-weight:600;font-variant-numeric:tabular-nums}
+body[data-site="drgabogados.com"] .hero .alt-tel,.cta-band .alt-tel,body[data-site="drgabogados.com"] .page-hero .alt-tel,body[data-site="drgabogadosmadrid.com"] .page-hero .alt-tel,.hero--foto .alt-tel{color:var(--on-dark-muted)}
+.cta-band .alt-tel a,body[data-site="drgabogados.com"] .hero .alt-tel a,body[data-site="drgabogados.com"] .page-hero .alt-tel a,body[data-site="drgabogadosmadrid.com"] .page-hero .alt-tel a,.hero--foto .alt-tel a{color:#fff}
+@media (max-width:600px){.alt-tel{flex:1 1 100%;text-align:center;white-space:normal}}
+/* Credenciales: rejilla 2x2 deliberada, sin separadores */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px 56px}
+.facts div,.facts div:last-child{border:0;padding:0;margin:0}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(4,minmax(0,max-content));gap:10px 40px}}
+@media (max-width:600px){.facts{grid-template-columns:1fr}}
+/* Listas de servicios alineadas en una sola rejilla */
+.areas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) max-content;column-gap:40px}
+.area{grid-column:1/-1;grid-template-columns:subgrid;column-gap:40px}
+@media (max-width:760px){.areas{display:block}.area{grid-template-columns:1fr}}
+/* Índice de artículos: entradas sin categoría y categoría bajo el título en móvil */
+.posts a:not(:has(.pill-tipo)) h3{grid-column:1/3}
+@media (max-width:760px){.posts a{display:flex;flex-direction:column;gap:4px}.posts a .pill-tipo{order:2}.posts a>.small{order:3}}
+/* Banda de violencia de género clara en las webs de familia */
+body[data-site="divorciosillescas.com"] .vg-band,body[data-site="divorciostoledo.com"] .vg-band{background:var(--band-soft)!important;color:var(--ink)}
+body[data-site="divorciosillescas.com"] .vg-band h2,body[data-site="divorciosillescas.com"] .vg-band h3,body[data-site="divorciostoledo.com"] .vg-band h2,body[data-site="divorciostoledo.com"] .vg-band h3{color:var(--accent)!important}
+body[data-site="divorciosillescas.com"] .vg-band p,body[data-site="divorciostoledo.com"] .vg-band p{color:var(--muted)}
+body[data-site="divorciosillescas.com"] .vg-band a,body[data-site="divorciostoledo.com"] .vg-band a{color:var(--accent)}
+body[data-site="divorciosillescas.com"] .vg-band .two>div,body[data-site="divorciostoledo.com"] .vg-band .two>div{border-top-color:var(--line-strong)}
+/* Sección del abogado sin módulo de webs */
+.despacho{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.despacho{grid-template-columns:1fr}}
+.cobertura .mapa.sin-mapa{grid-template-columns:1fr}
+/* abogadoillescas.es: el teléfono es el titular */
+.hero--telefono .inner{grid-template-columns:minmax(0,1fr)}
+.hero--telefono .hero-copy{max-width:880px}
+.hero-tel{display:grid;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:clamp(2.8rem,8vw,5.2rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;padding:22px 0;border-block:1px solid var(--line-strong)}
+.hero-tel span{font-size:.95rem;font-weight:700;letter-spacing:0;color:var(--alert);line-height:1.3}
+.hero-tel:hover{color:var(--alert)}
+/* divorciosillescas: «¿Qué necesita?» */
+.hero-rutas{display:grid;gap:14px;align-content:start}
+.hero-rutas h2{font-size:1.6rem}
+.hero-rutas ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.hero-rutas li{border-bottom:1px solid var(--line)}
+.hero-rutas a{display:grid;gap:2px;padding:14px 0;text-decoration:none;color:var(--ink)}
+.hero-rutas strong{color:var(--accent);font-size:1.05rem}
+.hero-rutas span{font-size:.9rem;color:var(--muted)}
+.hero-rutas a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.hero-rutas .small{color:var(--muted)}
+/* divorciostoledo: cabecera partida con la foto de Toledo */
+.hero--split{padding:0}
+.hero--split>.inner{max-width:none;padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.hero--split .hero-copy{padding:clamp(48px,6vw,88px) clamp(24px,5vw,72px) clamp(40px,5vw,64px) max(24px,calc((100vw - 1160px)/2 + 24px))}
+.hero-split-foto{margin:0;min-height:420px;position:relative}
+.hero-split-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero--split .facts{margin-top:28px}
+.hero-meta{font-size:.9rem;color:var(--muted)}
+.hero--split+section,.hero--split~.sec-info{}
+@media (max-width:860px){.hero--split>.inner{grid-template-columns:1fr}.hero-split-foto{min-height:220px;order:-1}.hero--split .hero-copy{padding:36px 24px 40px}}
+/* drgabogadosmadrid: foto de Madrid como fondo del hero */
+.hero--foto{position:relative;color:#fff;overflow:hidden;background:var(--brand-deep)}
+.hero--foto .hero-bg{position:absolute;inset:0}
+.hero--foto .hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero--foto .hero-bg::after{content:"";position:absolute;inset:0;background:rgba(18,20,40,.72)}
+.hero--foto>.inner{position:relative}
+.hero--foto h1{color:#fff}
+.hero--foto .lede{color:#dfe1ee}
+.hero--foto .btn-primary{background:#fff;color:var(--brand-deep);border-color:#fff}
+.hero--foto .urgent{background:#fff;color:var(--ink);box-shadow:none}
+.hero--foto .urgent h2{color:var(--brand-deep)!important}
+.hero--foto .urgent .phone{color:var(--brand-deep)}
+.hero--foto .urgent p{color:var(--muted)}
+.hero--foto .urgent a:not(.phone){color:var(--brand)}
+.hero--foto .facts dt{color:#fff}
+.hero--foto .facts div{color:#dfe1ee}
+.hero--foto .facts{border-top-color:rgba(255,255,255,.2)}
+.hero--split>.inner+.inner{padding-block:8px 48px}
+.hero--split>.inner+.inner .facts{margin-top:24px}
+.hero>.inner+.inner{display:block}
+.facts dt{white-space:nowrap}
+.hero--split>.inner+.inner{max-width:1160px;margin-inline:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* ===== Fotografía (imágenes jurídicas, 11-12-2026) ===== */
+.page-hero--foto>.inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.page-hero--foto .ph-text{min-width:0}
+.foto-ph,.foto,.foto-articulo{margin:0}
+.foto-ph img,.foto-articulo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)}
+.foto-ph img{box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.foto-articulo{margin-block:12px 4px}
+.foto-banda{background:var(--paper)}
+.foto-banda .foto img{display:block;width:100%;height:clamp(220px,34vw,460px);object-fit:cover}
+.foto-banda--interior{max-width:1160px;margin:0 auto;padding:clamp(28px,4vw,48px) max(24px,env(safe-area-inset-left,0px)) 0}
+.foto-banda--interior .foto img{height:clamp(200px,28vw,380px);border-radius:var(--radius)}
+@media (max-width:860px){.page-hero--foto>.inner{grid-template-columns:1fr}.foto-ph{order:2}}
+
+/* Letrero fijo: asistencia urgente a detenidos */
+:root{--alerta-h:44px}
+.alerta-detenidos{position:sticky;top:0;z-index:1000;height:var(--alerta-h);background:#c40000;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);border-bottom:2px solid #fff}
+.alerta-detenidos a{display:flex;align-items:center;justify-content:center;gap:10px 16px;height:100%;padding:0 12px;color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(.72rem,3.4vw,1.05rem);white-space:nowrap}
+.alerta-detenidos a:hover,.alerta-detenidos a:focus-visible{color:#fff;text-decoration:underline}
+.alerta-detenidos .ad-n{background:#fff;color:#c40000;border-radius:6px;padding:3px 10px;letter-spacing:.02em}
+.site-header{top:var(--alerta-h)!important}
+html{scroll-padding-top:calc(96px + var(--alerta-h))}
+@media print{.alerta-detenidos{display:none!important}}
