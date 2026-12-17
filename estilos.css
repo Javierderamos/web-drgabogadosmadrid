@@ -666,3 +666,12 @@ body[data-site="divorciosillescas.com"] .vg-band .two>div,body[data-site="divorc
 .site-header{top:var(--alerta-h)!important}
 html{scroll-padding-top:calc(96px + var(--alerta-h))}
 @media print{.alerta-detenidos{display:none!important}}
+
+/* Fotos de banda: se muestran enteras (16:9), sin recorte (17-12-2026) */
+.foto-banda{padding-block:clamp(16px,3vw,40px)}
+.foto-banda:not(.foto-banda--interior) .foto{max-width:900px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+.foto-banda .foto img,.foto-banda--interior .foto img{height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)}
+.foto-banda--interior{padding-block-start:clamp(28px,4vw,48px);padding-block-end:0}
+
+/* Madrid en móvil: la foto se ve entera (5:2) sobre el texto, no como fondo recortado (17-12-2026) */
+@media (max-width:860px){.hero--foto .hero-bg{position:relative;inset:auto;aspect-ratio:5/2}.hero--foto .hero-bg img{height:100%}.hero--foto .hero-bg::after{background:linear-gradient(to bottom,rgba(18,20,40,0) 60%,rgba(18,20,40,.9))}}
