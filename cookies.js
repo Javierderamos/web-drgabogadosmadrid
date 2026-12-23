@@ -19,7 +19,7 @@
   function open(){
     if(document.getElementById('cookie-banner'))return;
     var b=document.createElement('div');b.id='cookie-banner';b.setAttribute('role','dialog');b.setAttribute('aria-label','Preferencias de cookies');
-    b.innerHTML='<p>Utilizamos cookies de análisis (Google Analytics, a través de Google Tag Manager) para conocer cómo se usa esta web y mejorarla. Solo se activan si las acepta. Puede rechazarlas con la misma facilidad y cambiar su decisión en cualquier momento. <a href="'+COOKIES_URL+'" >Más información</a></p><div class="cb-btns"><button type="button" id="cb-no">Rechazar</button><button type="button" id="cb-si">Aceptar</button></div>';
+    b.innerHTML='<p>Utilizamos cookies de análisis (Google Analytics, a través de Google Tag Manager) para conocer cómo se usa esta web y mejorarla. Solo se activan si las acepta. Puede rechazarlas con la misma facilidad y cambiar su decisión en cualquier momento. <a href="'+COOKIES_URL+'" >Consultar política de cookies</a></p><div class="cb-btns"><button type="button" id="cb-no">Rechazar</button><button type="button" id="cb-si">Aceptar</button></div>';
     document.body.appendChild(b);
     document.getElementById('cb-si').onclick=function(){set('granted');close();loadGTM();};
     document.getElementById('cb-no').onclick=function(){
