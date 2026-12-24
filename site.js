@@ -20,6 +20,13 @@
     });
   }
 
+  /* Navegación rápida: el navegador adelanta la página al apuntar a un enlace propio */
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var reglasNav = document.createElement('script');
+    reglasNav.type = 'speculationrules';
+    reglasNav.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(reglasNav);
+  }
   /* WhatsApp: mensaje predefinido y editable según la página */
   function tema() {
     var h1 = document.querySelector('main h1');
@@ -30,11 +37,47 @@
   var saludo = 'Hola, le escribo desde ' + sitio + ' (' + tema() + '). Quería consultarle sobre: ';
   document.querySelectorAll('a[data-wa]').forEach(function (a) { a.href = waUrl(saludo); });
 
-  /* Formulario de contacto */
+  /* En pantallas pequeñas la cabecera se recoge al bajar y vuelve al subir */
+  var cab = document.querySelector('.site-header'), yAnt = window.scrollY;
+  if (cab) window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - yAnt) < 8) return;
+    cab.classList.toggle('recogida', y > yAnt && y > 220 && !(nav && nav.classList.contains('open')) && !cab.contains(document.activeElement));
+    yAnt = y;
+  }, { passive: true });
+
+  /* Medición de contactos: llamadas, WhatsApp y citas. Solo se registra si la persona ha aceptado las
+     cookies de análisis (cookies.js). No se envían nombres, teléfonos ni el asunto de la consulta. */
+  function medir(evento, datos) {
+    if (!window.__gtmLoaded || !window.dataLayer) return;
+    window.dataLayer.push(Object.assign({ event: evento }, datos || {}));
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('tel:') === 0) medir('contacto_llamada', { linea: h.indexOf('698418109') > -1 ? 'movil' : 'despacho' });
+    else if (h.indexOf('wa.me') > -1) medir('contacto_whatsapp');
+    else if (h.indexOf('google.com/maps/search') > -1) medir('contacto_como_llegar');
+    else if (/pedir-cita|#formulario/.test(h)) medir('boton_pedir_cita');
+  });
+
+  /* Formulario de cita */
   var form = document.querySelector('form.cform');
   if (!form) return;
   var status = form.parentNode.querySelector('.form-status');
   var telRe = /^(\+?34)?[\s.-]?[6-9](?:[\s.-]?\d){8}$/;
+
+  /* Si se llega desde una página de servicio, el asunto ya viene elegido */
+  (function () {
+    var r = document.referrer;
+    if (!r || r.indexOf(location.origin + '/') !== 0 || !form.elements.area) return;
+    var ruta = r.slice(location.origin.length).toLowerCase(), op = form.elements.area.options;
+    for (var i = 0; i < op.length; i++) {
+      var claves = op[i].text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{6,}/g) || [];
+      if (claves.some(function (k) { return ruta.indexOf(k.slice(0, 6)) > -1; })) { op[i].selected = true; return; }
+    }
+  })();
 
   function setErr(name, msg) {
     var el = form.elements[name];
@@ -88,11 +131,19 @@
     if (form.elements.web && form.elements.web.value) return; /* campo trampa para bots */
     if (!validar()) return;
     var f = form.elements;
-    var txt = 'Hola, le escribo desde el formulario de ' + sitio + ' (' + tema() + ').\n' +
+    var txt = 'Hola, solicito una cita desde ' + sitio + ' (' + tema() + ').\n' +
       'Nombre: ' + f.nombre.value.trim() + '\nTeléfono: ' + f.telefono.value.trim() +
-      '\nAsunto: ' + f.area.value + (f.mensaje.value.trim() ? '\n\n' + f.mensaje.value.trim() : '') +
+      '\nAsunto: ' + f.area.value + (f.cuando ? '\nDisponibilidad: ' + f.cuando.value : '') + (f.mensaje.value.trim() ? '\n\n' + f.mensaje.value.trim() : '') +
       '\n\nHe leído y acepto la política de privacidad.';
     var url = waUrl(txt);
+    var correo = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Solicitud de cita desde ' + sitio) + '&body=' + encodeURIComponent(txt);
+    if (e.submitter && e.submitter.getAttribute('data-via') === 'correo') {
+      medir('cita_solicitada', { via: 'correo' });
+      location.href = correo;
+      mostrar('ok', '<strong>Abriendo su correo…</strong><span>Revise el mensaje y envíelo a ' + MAIL + '. Si no se ha abierto, llame al <a href="tel:+34925910659">925 910 659</a>.</span>');
+      return;
+    }
+    medir('cita_solicitada', { via: 'whatsapp' });
     window.open(url, "_blank", "noopener");
     mostrar('ok', '<strong>Abriendo WhatsApp…</strong><span>Revise el mensaje y pulse «Enviar» en WhatsApp para que me llegue. ' +
       'Si no se ha abierto, <a href="' + url + '" target="_blank" rel="noopener">pulse aquí para abrir WhatsApp</a> ' +
