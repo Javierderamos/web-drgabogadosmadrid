@@ -1,8 +1,8 @@
 /* Banner de consentimiento + carga condicionada de Google Tag Manager.
    GTM no se descarga ni se ejecuta hasta que el usuario pulsa "Aceptar". Solo se concede analytics_storage. */
 (function(){
-  /* Las páginas con formulario quedan excluidas de Analytics, incluso con consentimiento. */
-  var privada=!!document.querySelector('form.cform');
+  /* Las páginas con formulario quedan excluidas de Analytics, salvo la portada (formulario con data-medir), que se mide solo con consentimiento. */
+  var privada=!!document.querySelector('form.cform:not([data-medir])');
   var GTM_ID='GTM-P6VL3VSW',KEY='cookies-consent-v1',COOKIES_URL='cookies.html';
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
