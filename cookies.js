@@ -1,6 +1,8 @@
 /* Banner de consentimiento + carga condicionada de Google Tag Manager.
    GTM no se descarga ni se ejecuta hasta que el usuario pulsa "Aceptar". Solo se concede analytics_storage. */
 (function(){
+  /* Las páginas con formulario quedan excluidas de Analytics, incluso con consentimiento. */
+  var privada=!!document.querySelector('form.cform');
   var GTM_ID='GTM-P6VL3VSW',KEY='cookies-consent-v1',COOKIES_URL='cookies.html';
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
@@ -24,7 +26,7 @@
     });
   }
   function loadGTM(){
-    if(window.__gtmLoaded)return;window.__gtmLoaded=true;
+    if(privada||window.__gtmLoaded)return;window.__gtmLoaded=true;
     gtag('consent','update',{analytics_storage:'granted'});
     dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
     var s=document.createElement('script');s.async=true;
@@ -36,7 +38,7 @@
     if(document.getElementById('cookie-banner'))return;
     var c=get(),estado=c?'<p><strong>Su decisión actual: '+(c==='granted'?'aceptadas':'rechazadas')+'.</strong></p>':'';
     var b=document.createElement('div');b.id='cookie-banner';b.setAttribute('role','dialog');b.setAttribute('aria-label','Preferencias de cookies');
-    b.innerHTML=estado+'<p>Usamos cookies de análisis de Google para contar las visitas y mejorar la web. Solo se activan si las acepta y puede cambiar de opinión cuando quiera. <a href="'+COOKIES_URL+'" >Política de cookies</a></p><div class="cb-btns"><button type="button" id="cb-no">Rechazar</button><button type="button" id="cb-si">Aceptar</button></div>';
+    b.innerHTML=estado+(privada?'<p>En esta página con formulario no se carga Google Analytics. Su elección se aplica a las demás páginas.</p>':'')+'<p>Usamos cookies de análisis de Google para contar las visitas y mejorar la web. Solo se activan si las acepta y puede cambiar de opinión cuando quiera. <a href="'+COOKIES_URL+'" >Política de cookies</a></p><div class="cb-btns"><button type="button" id="cb-no">Rechazar</button><button type="button" id="cb-si">Aceptar</button></div>';
     document.body.appendChild(b);
     if(desde)document.getElementById('cb-no').focus();
     document.getElementById('cb-si').onclick=function(){set('granted');close();loadGTM();};

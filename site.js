@@ -21,7 +21,7 @@
   }
 
   /* Navegación rápida: el navegador adelanta la página al apuntar a un enlace propio */
-  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+  if (!document.querySelector('form.cform') && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     var reglasNav = document.createElement('script');
     reglasNav.type = 'speculationrules';
     reglasNav.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: { href_matches: '/*' }, eagerness: 'moderate' }] });
@@ -66,13 +66,16 @@
   var form = document.querySelector('form.cform');
   if (!form) return;
   var status = form.parentNode.querySelector('.form-status');
+  var fields = {};
+  form.querySelectorAll('[data-field]').forEach(function (el) { fields[el.dataset.field] = el; });
+  if (!status || ['nombre', 'telefono', 'area', 'cuando', 'mensaje', 'web', 'privacidad'].some(function (n) { return !fields[n]; })) return;
   var telRe = /^(\+?34)?[\s.-]?[6-9](?:[\s.-]?\d){8}$/;
 
   /* Si se llega desde una página de servicio, el asunto ya viene elegido */
   (function () {
     var r = document.referrer;
-    if (!r || r.indexOf(location.origin + '/') !== 0 || !form.elements.area) return;
-    var ruta = r.slice(location.origin.length).toLowerCase(), op = form.elements.area.options;
+    if (!r || r.indexOf(location.origin + '/') !== 0 || !fields.area) return;
+    var ruta = r.slice(location.origin.length).toLowerCase(), op = fields.area.options;
     for (var i = 0; i < op.length; i++) {
       var claves = op[i].text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{6,}/g) || [];
       if (claves.some(function (k) { return ruta.indexOf(k.slice(0, 6)) > -1; })) { op[i].selected = true; return; }
@@ -80,7 +83,7 @@
   })();
 
   function setErr(name, msg) {
-    var el = form.elements[name];
+    var el = fields[name];
     var box = el && (el.closest('.field') || el.closest('.check'));
     if (!box) return;
     var err = box.querySelector('.err');
@@ -90,14 +93,14 @@
   }
   function validar() {
     var ok = true, first = null;
-    var nombre = form.elements.nombre.value.trim();
-    var tel = form.elements.telefono.value.trim();
-    var email = form.elements.email ? form.elements.email.value.trim() : '';
-    var priv = form.elements.privacidad.checked;
-    function fail(n, m) { setErr(n, m); ok = false; if (!first) first = form.elements[n]; }
+    var nombre = fields.nombre.value.trim();
+    var tel = fields.telefono.value.trim();
+    var email = fields.email ? fields.email.value.trim() : '';
+    var priv = fields.privacidad.checked;
+    function fail(n, m) { setErr(n, m); ok = false; if (!first) first = fields[n]; }
     if (nombre.length < 2) fail('nombre', 'Indique su nombre.'); else setErr('nombre', '');
     if (!telRe.test(tel)) fail('telefono', 'Indique un teléfono español válido (9 cifras).'); else setErr('telefono', '');
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail('email', 'Revise el correo electrónico.'); else if (form.elements.email) setErr('email', '');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail('email', 'Revise el correo electrónico.'); else if (fields.email) setErr('email', '');
     if (!priv) fail('privacidad', 'Debe aceptar la política de privacidad para enviar el formulario.'); else setErr('privacidad', '');
     if (first) first.focus();
     return ok;
@@ -109,12 +112,12 @@
     email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Revise el correo electrónico.'; }
   };
   Object.keys(reglas).forEach(function (n) {
-    var el = form.elements[n];
+    var el = fields[n];
     if (!el) return;
     el.addEventListener('blur', function () { if (el.value.trim()) setErr(n, reglas[n](el.value.trim())); });
     el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true' && !reglas[n](el.value.trim())) setErr(n, ''); });
   });
-  form.elements.privacidad.addEventListener('change', function () { if (this.checked) setErr('privacidad', ''); });
+  fields.privacidad.addEventListener('change', function () { if (this.checked) setErr('privacidad', ''); });
 
   function mostrar(cls, html) {
     status.className = 'form-status ' + cls;
@@ -124,30 +127,51 @@
     status.focus();
   }
 
-  /* Envío por WhatsApp al +34 698 418 109: se abre WhatsApp con la consulta redactada y la persona puede
-     revisarla o completarla antes de mandarla. Ningún dato pasa por el servidor de la web. */
+  /* Preparamos el borrador localmente. Los datos no forman parte de una URL ni se
+     registran en Analytics. Solo se copian al portapapeles por petición expresa. */
+  function limpiarBorrador() {
+    status.hidden = true;
+    status.replaceChildren();
+  }
+  form.addEventListener('input', limpiarBorrador);
+  form.addEventListener('change', limpiarBorrador);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form.elements.web && form.elements.web.value) return; /* campo trampa para bots */
-    if (!validar()) return;
-    var f = form.elements;
-    var txt = 'Hola, solicito una cita desde ' + sitio + ' (' + tema() + ').\n' +
+    limpiarBorrador();
+    if (fields.web.value || !validar()) return;
+    var f = fields;
+    var txt = 'Hola, solicito una cita desde ' + sitio + '.\n' +
       'Nombre: ' + f.nombre.value.trim() + '\nTeléfono: ' + f.telefono.value.trim() +
-      '\nAsunto: ' + f.area.value + (f.cuando ? '\nDisponibilidad: ' + f.cuando.value : '') + (f.mensaje.value.trim() ? '\n\n' + f.mensaje.value.trim() : '') +
+      '\nAsunto: ' + f.area.value + '\nDisponibilidad: ' + f.cuando.value +
+      (f.mensaje.value.trim() ? '\n\n' + f.mensaje.value.trim() : '') +
       '\n\nHe leído y acepto la política de privacidad.';
-    var url = waUrl(txt);
-    var correo = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Solicitud de cita desde ' + sitio) + '&body=' + encodeURIComponent(txt);
-    if (e.submitter && e.submitter.getAttribute('data-via') === 'correo') {
-      medir('cita_solicitada', { via: 'correo' });
-      location.href = correo;
-      mostrar('ok', '<strong>Abriendo su correo…</strong><span>Revise el mensaje y envíelo a ' + MAIL + '. Si no se ha abierto, llame al <a href="tel:+34925910659">925 910 659</a>.</span>');
-      return;
-    }
-    medir('cita_solicitada', { via: 'whatsapp' });
-    window.open(url, "_blank", "noopener");
-    mostrar('ok', '<strong>Abriendo WhatsApp…</strong><span>Revise el mensaje y pulse «Enviar» en WhatsApp para que me llegue. ' +
-      'Si no se ha abierto, <a href="' + url + '" target="_blank" rel="noopener">pulse aquí para abrir WhatsApp</a> ' +
-      'o escríbame a <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Consulta desde ' + sitio) + '&body=' + encodeURIComponent(txt) + '">' + MAIL + '</a>.</span>' +
+    var porCorreo = e.submitter && e.submitter.getAttribute('data-via') === 'correo';
+    var enlace = porCorreo
+      ? '<a class="btn btn-ghost" href="mailto:' + MAIL + '?subject=Solicitud%20de%20cita">Abrir correo</a>'
+      : '<a class="btn btn-wa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>';
+    mostrar('ok', '<strong>Solicitud preparada, aún no enviada</strong>' +
+      '<span>Revise y copie el texto. Abra ' + (porCorreo ? 'su correo' : 'WhatsApp') +
+      ', péguelo y pulse «Enviar». Le confirmaré la cita.</span>' +
+      '<div class="field"><label for="cita-borrador">Texto de su solicitud</label>' +
+      '<textarea id="cita-borrador" rows="8" readonly></textarea></div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-primary" id="cita-copiar">Copiar texto</button>' +
+      enlace + '</div><span id="cita-copia-estado" aria-live="polite"></span>' +
       '<span class="small">Urgencia penal: llame al <a href="tel:+34698418109">698 418 109</a>.</span>');
+    var borrador = status.querySelector('#cita-borrador');
+    var aviso = status.querySelector('#cita-copia-estado');
+    borrador.value = txt;
+    status.querySelector('#cita-copiar').addEventListener('click', function () {
+      function manual() {
+        borrador.focus();
+        borrador.select();
+        aviso.textContent = 'Copie el texto seleccionado manualmente y péguelo en su mensaje.';
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }
+      navigator.clipboard.writeText(borrador.value).then(function () {
+        aviso.textContent = 'Texto copiado. Abra el canal elegido y péguelo en el mensaje.';
+      }, manual);
+    });
   });
+  form.removeAttribute('inert');
+  form.hidden = false;
 })();
