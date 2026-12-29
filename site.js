@@ -145,11 +145,39 @@
       '\nAsunto: ' + f.area.value + '\nDisponibilidad: ' + f.cuando.value +
       (f.mensaje.value.trim() ? '\n\n' + f.mensaje.value.trim() : '') +
       '\n\nHe leído y acepto la política de privacidad.';
-    var porCorreo = e.submitter && e.submitter.getAttribute('data-via') === 'correo';
+    var via = e.submitter && e.submitter.getAttribute('data-via');
+    if (via) { borrador_(txt, via === 'correo', false); return; }
+    enviar(txt, e.submitter);
+  });
+
+  /* Envío directo al despacho. Si falla, se ofrece el mensaje para mandarlo por WhatsApp o correo. */
+  function enviar(txt, boton) {
+    var f = fields, rotulo = boton ? boton.textContent : '';
+    if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+    var corte = window.AbortController ? new AbortController() : null;
+    var reloj = corte && setTimeout(function () { corte.abort(); }, 12000);
+    function fin() { clearTimeout(reloj); if (boton) { boton.disabled = false; boton.textContent = rotulo; } }
+    fetch('https://triplexabogados.es/api/contacto', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      signal: corte ? corte.signal : undefined,
+      body: JSON.stringify({ nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), area: f.area.value,
+        cuando: f.cuando.value, mensaje: f.mensaje.value.trim(), web: f.web.value, rgpd: 'on', origen: sitio })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok) throw new Error('envio');
+      fin();
+      medir('contacto_formulario');
+      form.reset();
+      mostrar('ok', '<strong>Solicitud enviada</strong><span>La he recibido. Le llamaré para confirmar el día y la hora.</span>' +
+        '<span class="small">Urgencia penal: no espere, llame al <a href="tel:+34698418109">698 418 109</a>.</span>');
+    }).catch(function () { fin(); borrador_(txt, false, true); });
+  }
+
+  function borrador_(txt, porCorreo, fallo) {
     var enlace = porCorreo
       ? '<a class="btn btn-ghost" href="mailto:' + MAIL + '?subject=Solicitud%20de%20cita">Abrir correo</a>'
       : '<a class="btn btn-wa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>';
-    mostrar('ok', '<strong>Solicitud preparada, aún no enviada</strong>' +
+    mostrar(fallo ? 'error' : 'ok', '<strong>' + (fallo ? 'No se ha podido enviar' : 'Solicitud preparada, aún no enviada') + '</strong>' +
       '<span>Revise y copie el texto. Abra ' + (porCorreo ? 'su correo' : 'WhatsApp') +
       ', péguelo y pulse «Enviar». Le confirmaré la cita.</span>' +
       '<div class="field"><label for="cita-borrador">Texto de su solicitud</label>' +
@@ -171,7 +199,7 @@
         aviso.textContent = 'Texto copiado. Abra el canal elegido y péguelo en el mensaje.';
       }, manual);
     });
-  });
+  }
   form.removeAttribute('inert');
   form.hidden = false;
 })();

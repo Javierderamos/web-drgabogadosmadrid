@@ -558,3 +558,80 @@ h2.h3{font-size:1.32rem;line-height:1.28;letter-spacing:-.01em}
 /* Logo AEAFA en el pie */
 .aeafa{grid-column:1/-1;margin:8px 0 0}
 .aeafa img{display:block;width:230px;max-width:100%;height:auto;background:#fff;padding:10px 14px;border-radius:4px;box-sizing:border-box}
+
+/* ===== 29-12-2026: franja por materia, franja baja en móvil y nota de Google en la portada ===== */
+body[data-site="divorciosillescas.com"] .franja-cita,body[data-site="divorciostoledo.com"] .franja-cita{display:block;position:sticky;top:0;z-index:1000;height:var(--strip);background:var(--c-deep);color:#fff}
+.franja-cita a{display:flex;align-items:center;justify-content:center;gap:4px 24px;height:100%;padding-inline:var(--gut);color:#fff;text-decoration:none}
+.franja-cita span{font-size:1.02rem;font-weight:600}
+.franja-cita strong{font-size:1.6rem;line-height:1;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+body[data-site="divorciosillescas.com"] .franja-cita+.alerta-detenidos,body[data-site="divorciostoledo.com"] .franja-cita+.alerta-detenidos{display:none}
+.hero .hero-nota{margin:0 0 18px;font-size:.95rem;line-height:1.45}
+.hero .hero-nota strong{font-size:1.25rem}
+.hero .hero-nota a{color:inherit}
+@media (max-width:700px){
+  :root{--strip:48px}
+  .alerta-detenidos a{flex-direction:row;gap:12px;padding-inline:12px}
+  .alerta-detenidos .ad-t{font-size:.7rem;line-height:1.2;white-space:normal;max-width:17ch}
+  .alerta-detenidos .ad-n{font-size:1.35rem}
+  .franja-cita a{gap:12px;padding-inline:12px}
+  .franja-cita span{font-size:.78rem;line-height:1.2;max-width:18ch}
+  .franja-cita strong{font-size:1.35rem}
+}
+
+/* ===== 29-12-2026 (b): accesos, línea de pasos, recorrido y portada con toga ===== */
+.accesos{width:100%}
+.accesos ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.accesos a{display:grid;gap:2px;padding:18px 22px;background:#fff;color:var(--ink);text-decoration:none;border-left:6px solid var(--c-deep)}
+.accesos li:first-child a{border-left-color:var(--alert)}
+.accesos strong{font:400 clamp(1.4rem,2vw,1.75rem)/1.2 var(--display)}
+.accesos span{font-size:.95rem;color:var(--muted)}
+@media (hover:hover){.accesos a:hover{background:var(--stone)}}
+.accesos a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:900px){body[data-site="abogadoillescas.es"] .hero--mitad>figure{order:2}}
+.pasos--linea .steps,.recorrido{counter-reset:paso}
+.recorrido{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.pasos--linea .steps li,.recorrido li{position:relative;border-top:0;padding-top:72px;display:grid;gap:8px;align-content:start;counter-increment:paso}
+.pasos--linea .steps li::before,.recorrido li::before{content:counter(paso);position:absolute;top:0;left:0;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:400 1.35rem/1 var(--display)}
+.pasos--linea .steps li:not(:last-child)::after,.recorrido li:not(:last-child)::after{content:"";position:absolute;top:23px;left:48px;right:-52px;height:2px;background:var(--c)}
+.recorrido strong{font:400 clamp(1.5rem,2.2vw,2rem)/1.16 var(--display);color:var(--ink)}
+.llegar .btn-row,.remoto .btn-row{margin-top:36px}
+.llegar .btn-row .btn-ghost{color:var(--c);border-color:var(--c);background:transparent}
+.llegar .btn-row .btn-primary{background:var(--c);color:#fff;border-color:var(--c)}
+.remoto{background:var(--stone)}
+@media (max-width:900px){
+  .pasos--linea .steps,.recorrido{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pasos--linea .steps li,.recorrido li{padding:4px 0 0 68px;min-height:52px}
+  .pasos--linea .steps li:not(:last-child)::after,.recorrido li:not(:last-child)::after{top:48px;bottom:-28px;left:23px;right:auto;width:2px;height:auto}
+}
+.hero--toga>figure img{object-position:42% 30%}
+.hero .hero-aviso{margin:0;padding-top:18px;border-top:1px solid var(--rule-c);font-size:.98rem}
+@media (max-width:900px){.hero--toga>figure{aspect-ratio:3/2}}
+.hero--velo>figure::after{background:rgba(14,15,18,.78)}
+.hero .accesos strong{color:var(--ink)}
+.hero .accesos span{color:var(--muted)}
+body[data-site="abogadoillescas.es"] .hero--mitad .hero-copy,.hero--toga .hero-copy{gap:16px;padding-block:36px}
+body[data-site="abogadoillescas.es"] .hero h1,.hero--toga h1{font-size:clamp(2.1rem,3.1vw,2.9rem);line-height:1.12}
+.hero .hero-copy .hero-nota{margin:0}
+.accesos ul{gap:8px}
+.accesos a{padding:13px 20px}
+
+/* ===== 29-12-2026 (c): portadas con retrato, un solo botón y formulario directo ===== */
+.hero--retrato .hero-copy{gap:18px;padding-block:44px}
+.hero--retrato h1{font-size:clamp(2.1rem,3.4vw,3.2rem);line-height:1.12}
+.hero .btn-row .alt-tel a[data-wa]{font-weight:700}
+.necesita{padding-block:44px;background:var(--stone)}
+.necesita .hero-rutas{display:block;background:none;color:var(--ink);border:0;padding-block:0}
+.necesita h2{color:var(--ink);margin:0 0 20px}
+.necesita ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.necesita li{border:0;border-top:2px solid var(--c)}
+.necesita a{display:grid;gap:6px;padding:16px 0;color:var(--ink);text-decoration:none}
+.necesita a strong{color:var(--ink);font:400 1.35rem/1.25 var(--display)}
+.necesita a span{color:var(--muted);font-size:.95rem}
+.necesita a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.cform .btn-enviar{background:var(--c);border-color:var(--c);color:#fff}
+.cform button[disabled]{opacity:.65;cursor:progress}
+@media (max-width:900px){
+  .necesita ul{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero--retrato>figure{aspect-ratio:3/2}
+  .hero--retrato .hero-copy{padding-block:28px}
+}
