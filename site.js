@@ -56,7 +56,7 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.getAttribute('href');
-    if (h.indexOf('tel:') === 0) medir('contacto_llamada', { linea: h.indexOf('698418109') > -1 ? 'movil' : 'despacho' });
+    if (h.indexOf('tel:') === 0) medir('contacto_llamada', { linea: h.indexOf('640085417') > -1 ? 'detenidos' : h.indexOf('698418109') > -1 ? 'movil' : 'despacho' });
     else if (h.indexOf('wa.me') > -1) medir('contacto_whatsapp');
     else if (h.indexOf('google.com/maps/search') > -1) medir('contacto_como_llegar');
     else if (/pedir-cita|#formulario/.test(h)) medir('boton_pedir_cita');
@@ -169,7 +169,7 @@
       medir('contacto_formulario');
       form.reset();
       mostrar('ok', '<strong>Solicitud enviada</strong><span>La he recibido. Le llamaré para confirmar el día y la hora.</span>' +
-        '<span class="small">Urgencia penal: no espere, llame al <a href="tel:+34698418109">698 418 109</a>.</span>');
+        '<span class="small">Urgencia penal: no espere, llame al <a href="tel:+34640085417">640 085 417</a>.</span>');
     }).catch(function () { fin(); borrador_(txt, false, true); });
   }
 
@@ -184,7 +184,7 @@
       '<textarea id="cita-borrador" rows="8" readonly></textarea></div>' +
       '<div class="btn-row"><button type="button" class="btn btn-primary" id="cita-copiar">Copiar texto</button>' +
       enlace + '</div><span id="cita-copia-estado" aria-live="polite"></span>' +
-      '<span class="small">Urgencia penal: llame al <a href="tel:+34698418109">698 418 109</a>.</span>');
+      '<span class="small">Urgencia penal: llame al <a href="tel:+34640085417">640 085 417</a>.</span>');
     var borrador = status.querySelector('#cita-borrador');
     var aviso = status.querySelector('#cita-copia-estado');
     borrador.value = txt;
