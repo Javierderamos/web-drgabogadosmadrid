@@ -635,3 +635,15 @@ body[data-site="abogadoillescas.es"] .hero h1,.hero--toga h1{font-size:clamp(2.1
   .hero--retrato>figure{aspect-ratio:3/2}
   .hero--retrato .hero-copy{padding-block:28px}
 }
+
+/* ===== 31-12-2026: móvil y fijo del despacho ===== */
+body[data-site="divorciosillescas.com"] .franja-cita,body[data-site="divorciostoledo.com"] .franja-cita{display:flex;justify-content:center;align-items:center;gap:14px}
+.franja-cita a{padding-inline:0}
+.franja-cita b{font-size:1.4rem;font-weight:400}
+@media (max-width:700px){
+  body[data-site="divorciosillescas.com"] .franja-cita,body[data-site="divorciostoledo.com"] .franja-cita{gap:8px}
+  .franja-cita a{gap:8px;padding-inline:0}
+  .franja-cita span{font-size:.7rem;max-width:12ch}
+  .franja-cita strong{font-size:1.05rem}
+  .franja-cita b{font-size:1rem}
+}
